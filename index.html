@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental: Ordenamiento Jurídico</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para las líneas de conexión y la fuente */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Previene el desbordamiento horizontal */
+        }
+
+        /* Línea que baja del nodo central */
+        .central-idea::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 4rem; /* 64px */
+            background-color: #4b5563; /* gray-600 */
+            z-index: 0;
+        }
+
+        /* Línea que sube desde cada rama principal */
+        .branch-node::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 4rem; /* 64px */
+            background-color: #4b5563; /* gray-600 */
+            z-index: 0;
+        }
+
+        /* Oculta la línea del nodo central en pantallas pequeñas para evitar solapamiento */
+        @media (max-width: 767px) {
+            .central-idea::after {
+                display: none;
+            }
+            .branch-node::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-4 md:p-10">
+
+    <h1 class="text-3xl font-bold text-center mb-16 text-yellow-300">Mapa Mental: Ordenamiento Jurídico</h1>
+
+    <div class="flex flex-col items-center w-full">
+
+        <!-- 🟡 IDEA CENTRAL -->
+        <div class="node central-idea relative z-10 bg-yellow-300 text-gray-900 p-6 rounded-xl shadow-2xl w-72 text-center border-4 border-yellow-400">
+            <span class="text-3xl" role="img" aria-label="Idea Central">🟡</span>
+            <h2 class="text-2xl font-bold mt-2">ORDENAMIENTO JURÍDICO</h2>
+            <p class="text-xs font-medium text-gray-700 mt-2">
+                📷 (Imagen: balanza o libro de leyes con engranajes)
+            </p>
+        </div>
+
+        <!-- Contenedor de Ramas Principales -->
+        <div class="relative flex flex-wrap justify-center items-start gap-x-8 gap-y-20 md:gap-y-32 w-full max-w-7xl mt-16 md:pt-16">
+
+            <!-- 🌿 1️⃣ Definición (Azul) -->
+            <div class="branch-node relative flex flex-col items-center gap-4 w-64 md:w-72">
+                <!-- Nodo Principal de la Rama -->
+                <div class="bg-blue-600 text-white p-4 rounded-xl shadow-lg w-full text-center z-10">
+                    <h3 class="text-lg font-bold">🌿 1️⃣ Definición</h3>
+                </div>
+                <!-- Sub-ramas -->
+                <div class="flex flex-col gap-3 w-full">
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        Es el conjunto organizado y coherente de normas jurídicas que regulan la vida social dentro de un Estado, garantizando el orden, la justicia y la convivencia pacífica.
+                    </div>
+                    <div class="bg-gray-800 p-3 rounded-lg shadow-md text-sm">
+                        📷 (Imagen: libro abierto o pergamino)
+                    </div>
+                    <div class="bg-gray-800 p-3 rounded-lg shadow-md text-sm">
+                        🔑 <strong class="text-blue-300">Palabras clave:</strong> normas, coherencia, organización, justicia.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🌿 2️⃣ Características (Verde) -->
+            <div class="branch-node relative flex flex-col items-center gap-4 w-64 md:w-72">
+                <!-- Nodo Principal de la Rama -->
+                <div class="bg-green-600 text-white p-4 rounded-xl shadow-lg w-full text-center z-10">
+                    <h3 class="text-lg font-bold">🌿 2️⃣ Características</h3>
+                </div>
+                <!-- Sub-ramas -->
+                <div class="flex flex-col gap-3 w-full">
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-green-300">a) Unidad</strong>
+                        <p class="mt-1">Todas las normas forman un sistema único, donde cada una se relaciona con las demás.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: piezas de rompecabezas)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-green-300">b) Coherencia</strong>
+                        <p class="mt-1">Las normas no deben contradecirse entre sí; si una lo hace, puede ser declarada inválida.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: engranajes encajando)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-green-300">c) Jerarquía</strong>
+                        <p class="mt-1">Existe una estructura donde las normas superiores (Constitución) prevalecen sobre las inferiores.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: pirámide de Kelsen)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-green-300">d) Validez (opcional)</strong>
+                        <p class="mt-1">Cada norma debe ser creada conforme a las reglas del sistema y por autoridad competente.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: sello oficial)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🌿 3️⃣ Elementos (Rosado/Rojo) -->
+            <div class="branch-node relative flex flex-col items-center gap-4 w-64 md:w-72">
+                <!-- Nodo Principal de la Rama -->
+                <div class="bg-pink-600 text-white p-4 rounded-xl shadow-lg w-full text-center z-10">
+                    <h3 class="text-lg font-bold">🌿 3️⃣ Elementos</h3>
+                </div>
+                <!-- Sub-ramas -->
+                <div class="flex flex-col gap-3 w-full">
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        Son los componentes que conforman el sistema normativo.
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-pink-300">📜 Normas jurídicas</strong>
+                        <p class="mt-1">Reglas obligatorias.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: pluma firmando)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-pink-300">⚖️ Instituciones</strong>
+                        <p class="mt-1">Órganos encargados de crear o aplicar las normas (Congreso, tribunales).</p>
+                        <p class="text-xs mt-1">📷 (Imagen: edificio del Congreso)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-pink-300">👥 Sujetos</strong>
+                        <p class="mt-1">Personas que deben cumplir las normas.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: siluetas humanas)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🌿 4️⃣ Funciones (Rojo) -->
+            <div class="branch-node relative flex flex-col items-center gap-4 w-64 md:w-72">
+                <!-- Nodo Principal de la Rama -->
+                <div class="bg-red-600 text-white p-4 rounded-xl shadow-lg w-full text-center z-10">
+                    <h3 class="text-lg font-bold">🌿 4️⃣ Funciones</h3>
+                </div>
+                <!-- Sub-ramas -->
+                <div class="flex flex-col gap-3 w-full">
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        Explican para qué sirve en la sociedad.
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-red-300">🛡️ Garantizar derechos</strong>
+                        <p class="mt-1">Protege libertades y seguridad jurídica.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: escudo o candado)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-red-300">⚖️ Mantener el orden social</strong>
+                        <p class="mt-1">Evita conflictos y promueve la convivencia.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: personas dándose la mano)</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-red-300">🕊️ Buscar la justicia</strong>
+                        <p class="mt-1">Asegura decisiones justas y éticas.</p>
+                        <p class="text-xs mt-1">📷 (Imagen: balanza o paloma)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🌿 5️⃣ Ejemplo (Índigo/Morado) -->
+            <div class="branch-node relative flex flex-col items-center gap-4 w-64 md:w-72">
+                <!-- Nodo Principal de la Rama -->
+                <div class="bg-indigo-600 text-white p-4 rounded-xl shadow-lg w-full text-center z-10">
+                    <h3 class="text-lg font-bold">🌿 5️⃣ Ejemplo Práctico</h3>
+                </div>
+                <!-- Sub-ramas -->
+                <div class="flex flex-col gap-3 w-full">
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-sm">
+                        <strong class="text-indigo-300">México:</strong> el ordenamiento jurídico está encabezado por la Constitución, seguida por las leyes federales, estatales, reglamentos y normas municipales.
+                    </div>
+                    <div class="bg-gray-800 p-3 rounded-lg shadow-md text-sm">
+                        📷 (Imagen: mapa de México con balanza)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 🧩 Diseño Sugerido (Notas) -->
+        <div class="w-full max-w-4xl mt-24 pt-8 border-t border-gray-700">
+            <h3 class="text-xl font-bold text-center text-gray-400 mb-4">🧩 Diseño Sugerido (Notas)</h3>
+            <ul class="list-disc list-inside text-gray-400 max-w-md mx-auto space-y-2">
+                <li>Usa colores distintos para cada rama (¡Hecho!).</li>
+                <li>Emplea flechas suaves o curvas para conectar ideas (Hecho con líneas rectas).</li>
+                <li>Destaca palabras clave en mayúsculas o con color (¡Hecho!).</li>
+                <li>Si lo haces digital, puedes incluir íconos pequeños (¡Hecho con emojis!).</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>
